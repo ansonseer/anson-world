@@ -4,6 +4,7 @@ import FaceAtmosphere from "@/components/ui/FaceAtmosphere";
 
 export const metadata: Metadata = {
   title: "The Face — UTILITY / MEANING · Anson World",
+  alternates: { canonical: "/face" },
   description:
     "One person, two worlds. The left is the machine: efficiency, trade, engineering. The right is the human: philosophy, memory, empathy. Choose where to enter.",
 };

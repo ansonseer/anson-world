@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Syne, IBM_Plex_Mono } from "next/font/google";
+import { identity } from "@/lib/site-data";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -11,12 +13,13 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ansonseer.world"),
-  title: "ANSON WORLD — an explorable digital self",
+  metadataBase: new URL(SITE_URL),
+  title: "Ansonseer · ANSON WORLD — an explorable digital self",
   description:
-    "Part portfolio, part autobiography, part philosophy archive. You don't browse it. You enter it.",
+    "The site of Ansonseer (Anson Sun), forward deployed AI engineer and writer of DEADNOTE. Part portfolio, part autobiography, part philosophy archive.",
   icons: { icon: "/icon.svg" },
   openGraph: {
+    siteName: "Ansonseer · ANSON WORLD",
     title: "ANSON WORLD — an explorable digital self",
     description:
       "Two versions of one person, and the worlds between them. You don't browse it. You enter it.",
@@ -29,18 +32,33 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Anson Sun",
-  alternateName: "Ansonseer",
-  url: "https://ansonseer.world",
-  image: "https://ansonseer.world/avatar.jpg",
-  email: "mailto:suneric0228@gmail.com",
-  jobTitle: "AI Engineer & Builder",
-  address: { "@type": "PostalAddress", addressLocality: "Sydney", addressCountry: "AU" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "The University of Queensland" },
-  sameAs: ["https://github.com/ansonseer", "https://x.com/Ansonseer"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: identity.name,
+      alternateName: identity.handle,
+      url: SITE_URL,
+      image: `${SITE_URL}/avatar.jpg`,
+      email: `mailto:${identity.email}`,
+      jobTitle: identity.role,
+      description: identity.oneLiner,
+      knowsAbout: ["Forward deployed engineering", "AI agents", "Warehouse operations"],
+      address: { "@type": "PostalAddress", addressLocality: "Sydney", addressCountry: "AU" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "The University of Queensland" },
+      sameAs: [identity.github, identity.x],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "ANSON WORLD",
+      alternateName: identity.handle,
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -50,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </body>
     </html>

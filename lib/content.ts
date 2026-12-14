@@ -27,6 +27,17 @@ export interface ProjectDoc {
   html: string;
 }
 
+export interface IdeaDoc {
+  slug: string;
+  title: string;
+  titleEn: string;
+  honestLine: string;
+  definitionZh: string;
+  definitionEn: string;
+  published: boolean;
+  html: string;
+}
+
 /* [FILL: ...] markers are content-intake scaffolding, never public copy.
    Remove the bracketed block itself (which may span lines) so surrounding
    sentences stay intact; any unclosed leftover line is dropped whole. */
@@ -107,6 +118,34 @@ export function getProjects(): ProjectDoc[] {
       };
       return (order[a.status] ?? 9) - (order[b.status] ?? 9);
     });
+}
+
+// Same rule as DEADNOTE: unpublished by default. `npm run dev` shows drafts for review;
+// a production build leaves them out of routes, links and the sitemap.
+export function getIdeas(): IdeaDoc[] {
+  const dir = path.join(CONTENT_ROOT, "ideas");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => {
+      const { data, content } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
+      return {
+        slug: String(data.slug ?? f.replace(/\.md$/, "")),
+        title: String(data.title ?? f),
+        titleEn: String(data.title_en ?? ""),
+        honestLine: String(data.honest_status_line ?? ""),
+        definitionZh: String(data.definition_zh ?? ""),
+        definitionEn: String(data.definition_en ?? ""),
+        published: data.publish === true,
+        html: renderMarkdown(content),
+      };
+    })
+    .filter((i) => i.published || process.env.NODE_ENV === "development");
+}
+
+export function getIdea(slug: string): IdeaDoc | null {
+  return getIdeas().find((i) => i.slug === slug) ?? null;
 }
 
 export function getProject(slug: string): ProjectDoc | null {

@@ -1,8 +1,7 @@
-import { getDeadnoteEntries, getProjects } from "@/lib/content";
+import { getDeadnoteEntries, getIdeas, getProjects } from "@/lib/content";
+import { SITE_URL as BASE } from "@/lib/site-url";
 
 export const dynamic = "force-static";
-
-const BASE = "https://ansonseer.world";
 
 export function GET() {
   const urls: { loc: string; priority: number }[] = [
@@ -10,6 +9,7 @@ export function GET() {
     { loc: `${BASE}/face`, priority: 0.8 },
     { loc: `${BASE}/profile`, priority: 0.9 },
     { loc: `${BASE}/notes`, priority: 0.8 },
+    ...getIdeas().map((i) => ({ loc: `${BASE}/ideas/${i.slug}`, priority: 0.8 })),
     ...getProjects().map((p) => ({ loc: `${BASE}/work/${p.slug}`, priority: 0.7 })),
     ...getDeadnoteEntries().map((e) => ({ loc: `${BASE}/notes/${e.slug}`, priority: 0.6 })),
   ];

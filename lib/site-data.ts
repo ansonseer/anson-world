@@ -5,7 +5,8 @@ export const identity = {
   name: "Anson Sun",
   handle: "Ansonseer",
   oneLiner:
-    "AI engineer & builder. I walk into real operations — warehouse floors, clinics, logistics companies — watch how work actually happens, then build AI systems for it. Bilingual delivery, 中文 / English.",
+    "Forward deployed engineer (FDE) for AI systems. I walk into real operations — warehouse floors, clinics, logistics companies — watch how work actually happens, then build AI systems for it. Bilingual delivery, 中文 / English.",
+  role: "Forward Deployed AI Engineer",
   location: "Sydney, Australia",
   email: "suneric0228@gmail.com",
   github: "https://github.com/ansonseer",

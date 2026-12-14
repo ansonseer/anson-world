@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getProjects } from "@/lib/content";
+import { getIdeas, getProjects } from "@/lib/content";
 import { identity, statusLabel } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Quick Profile — Anson Sun",
+  title: "Ansonseer (Anson Sun) — Forward Deployed AI Engineer, FDE",
+  alternates: { canonical: "/profile" },
   description:
-    "AI engineer & builder. Two systems delivered, one failed delivery written up publicly. The 30-second version of Anson World.",
+    "Ansonseer is Anson Sun, a forward deployed engineer (FDE) for AI systems. Two systems delivered, one failed delivery written up publicly. The 30-second version of Anson World.",
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -27,6 +28,7 @@ export default function ProfilePage() {
   const all = getProjects();
   const main = all.filter((p) => p.status !== "failed-experiment" && p.status !== "exercise");
   const failed = all.filter((p) => p.status === "failed-experiment");
+  const ideas = getIdeas();
 
   return (
     <main className="mx-auto max-w-3xl px-6 pb-24 pt-10 sm:px-8">
@@ -45,6 +47,9 @@ export default function ProfilePage() {
       {/* identity */}
       <header id="top">
         <h1 className="font-display text-4xl font-extrabold tracking-tight">{identity.name}</h1>
+        <p className="font-lab mt-3 text-sm text-[var(--machine)]">
+          {identity.handle} · {identity.role}
+        </p>
         <p className="mt-4 max-w-xl leading-7 text-[var(--muted)]">{identity.oneLiner}</p>
         <div className="font-lab mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[var(--muted)]">
           <span>{identity.location}</span>
@@ -63,6 +68,42 @@ export default function ProfilePage() {
           unless a real client has it in their hands.
         </p>
       </header>
+
+      {/* fde */}
+      <section id="fde" className="mt-20 scroll-mt-24">
+        <h2 className="font-display text-2xl font-bold">What I mean by FDE</h2>
+        <p className="mt-4 max-w-xl leading-7 text-[var(--text)]/90">
+          A forward deployed engineer works inside the customer's operation, not from a spec. Watch
+          the work, find where information gets lost, build the smallest system that fixes it, then
+          get people to use it.
+        </p>
+        <p lang="zh-CN" className="mt-3 max-w-xl leading-7 text-[var(--text)]/90">
+          FDE 是前线部署工程师：走进现场，先看清活是怎么干的，再动手做系统。
+        </p>
+        <p className="mt-5 max-w-xl leading-7 text-[var(--muted)]">
+          In a Sydney footwear warehouse I was a frontline worker first. I built a tool for finding
+          stock, and that first version was never deployed. The second time, I gave it to the
+          training supervisor before the owner. He made the case, and a paid pilot was approved and
+          delivered.{" "}
+          <Link
+            href="/work/shoe-locator"
+            className="text-[var(--text)] underline underline-offset-4 hover:text-[var(--human-soft)]"
+          >
+            Read the Shoe Locator story
+          </Link>
+        </p>
+        {ideas.map((i) => (
+          <Link
+            key={i.slug}
+            href={`/ideas/${i.slug}`}
+            className="mt-6 block max-w-xl rounded-md border border-[var(--line)] bg-[var(--bg-raise)] p-6 transition-colors hover:border-[var(--machine)]/50"
+          >
+            <h3 lang="zh-CN" className="font-display text-xl font-bold">{i.title}</h3>
+            <p lang="zh-CN" className="mt-3 leading-7 text-[var(--text)]/90">{i.definitionZh}</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{i.honestLine}</p>
+          </Link>
+        ))}
+      </section>
 
       {/* work */}
       <section id="work" className="mt-20 scroll-mt-24">

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getDeadnoteAbout, getDeadnoteEntries } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "DEADNOTE — notes against mortality · ANSON WORLD",
+  title: "DEADNOTE — notes against mortality, by Ansonseer",
+  alternates: { canonical: "/notes" },
   description:
     "Suppose I died today. Seven years of notes, ages 23 to 30 — published one honest entry at a time.",
 };
